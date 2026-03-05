@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<title>Mám Hlad aneb hungerbar is empty</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #f2f2f2;
+    padding-top: 50px;
+}
+
+.jidlo {
+    display: inline-block;
+    margin: 20px;
+}
+
+.jidlo img {
+    width: 250px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+button {
+    padding: 12px 25px;
+    margin-top: 15px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    background-color: #4CAF50;
+    color: white;
+}
+
+#dalsiVolba {
+    margin-top: 40px;
+}
+
+#nechceSeMi {
+    position: absolute;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Vyber si oběd</h1>
+
+<div class="jidlo">
+    <img src="rizek.jpg" alt="Řízek">
+    <br>
+    <button onclick="vyberJidlo('Řízek s hranolkami')">
+        Řízek s hranolkami
+    </button>
+</div>
+
+<div class="jidlo">
+    <img src="smazeny_syr.jpg" alt="Smažený sýr">
+    <br>
+    <button onclick="vyberJidlo('Smažený sýr s hranolkami')">
+        Smažený sýr s hranolkami
+    </button>
+</div>
+
+<div id="dalsiVolba"></div>
+
+<script>
+
+function vyberJidlo(jidlo) {
+    document.getElementById("dalsiVolba").innerHTML = `
+        <h2>Vybral jsi: ${jidlo}</h2>
+        <button onclick="alert('Tak v kolik jedem? 😎')">
+            V kolik jedem na oběd
+        </button>
+        <br><br>
+        <button id="nechceSeMi">
+            Nechce se mi
+        </button>
+    `;
+
+    nastavUtikajiciTlacitko();
+}
+
+function nastavUtikajiciTlacitko() {
+    const tlacitko = document.getElementById("nechceSeMi");
+
+    tlacitko.addEventListener("mouseover", function() {
+        const maxX = window.innerWidth - tlacitko.offsetWidth;
+        const maxY = window.innerHeight - tlacitko.offsetHeight;
+
+        const nahodneX = Math.floor(Math.random() * maxX);
+        const nahodneY = Math.floor(Math.random() * maxY);
+
+        tlacitko.style.left = nahodneX + "px";
+        tlacitko.style.top = nahodneY + "px";
+    });
+}
+
+</script>
+
+</body>
+</html>
